@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Electrical Engineering Toolbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#182d42;font:15px/1.5 system-ui,sans-serif}
+aside{background:#10263b;color:white;padding:32px 18px;position:fixed;inset:0 auto 0 0;width:248px;overflow:auto}
+header{display:flex;align-items:center;gap:12px;font-weight:650;line-height:1.35;margin:0 10px 43px}
+svg{width:39px;background:#67ebc8;border-radius:11px;padding:7px;flex:none}
+small{font-size:11px;letter-spacing:1.7px;font-weight:700;color:#60768a}aside small{display:block;color:#90aabc;margin:32px 12px 12px}
+button,input,select{font:inherit;border:1px solid #d5dfe6;background:white;color:inherit;padding:12px;border-radius:9px;max-width:100%}
+button,select{cursor:pointer}aside button{display:block;background:none;border:0;text-align:left;width:100%;margin-bottom:5px;color:#cad9e6}
+aside b{display:inline-block;width:36px;font:18px monospace;color:#69debf}aside button:hover,aside .on{background:#22445a;color:white}
+main{margin-left:248px;padding:6vh 5vw;max-width:1300px}h1{font-size:clamp(26px,3vw,38px);letter-spacing:-1px;margin:6px 0 28px}
+section{background:white;border:1px solid #dde5eb;border-radius:17px;padding:clamp(18px,3vw,36px);box-shadow:0 6px 20px #16344806}
+select{display:block;width:100%;font-size:18px;font-weight:600;margin:8px 0 24px}input{display:block;width:100%;margin-top:7px;font-size:17px;font-variant-numeric:tabular-nums}
+label{font-size:14px;font-weight:550}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:20px}
+article{margin-top:28px;padding:26px;background:#13384a;color:#fff;border-radius:14px;overflow-wrap:anywhere}
+article small{color:#74efd1}output{display:block;font-size:32px;font-weight:600;margin:5px 0 16px}
+code{color:#c6e1ea;font-size:15px}p{color:#516779;font-size:14px;max-width:80ch}main button{margin-top:20px;color:#126c60;font-weight:600}
+td{padding:10px 4px;border-bottom:1px solid #e6ecf1}td:first-child{width:50%;color:#526a80}table{width:100%;border-collapse:collapse}
+@media(max-width:800px){aside{position:static;width:auto;padding:14px}header{margin:0 0 12px}aside small{display:none}aside button{width:auto;display:inline-block;padding:8px;font-size:14px}aside b{display:none}main{margin:0;padding:24px 4vw}}
+</style>
+<aside><header><svg viewBox="0 0 24 24"><path fill="#10263b" d="M14 0 3 14h8l-1 10L21 9h-8z"/></svg>Electrical Engineering<br>Toolbox</header><small>CALCULATORS</small><nav></nav><small>REFERENCE</small><button onclick="library(this)"><b>▤</b>Materials</button></aside>
+<main><small>ENGINEERING TOOLBOX &nbsp; / &nbsp; 01</small><h1></h1><section></section><p id="note"></p></main>
+<script>
+const [groups,rows]=DATA_HERE, $=s=>document.querySelector(s), panel=$('section')
+let sequence=0
+function show(btn,title,n,note){
+ sequence++
+ document.querySelectorAll('aside button').forEach(b=>b.classList.toggle('on',b===btn))
+ $('main small').textContent='ENGINEERING TOOLBOX   /   0'+n
+ $('h1').textContent=title
+ $('#note').textContent=note
+}
+Object.entries(groups).forEach(([name,g],i)=>{
+ let b=document.createElement('button')
+ b.innerHTML='<b>'+['⎓','∿','≡','▥','Ⓜ','Ω'][i]+'</b>'+name
+ $('nav').append(b)
+ b.onclick=()=>{
+ show(b,name+' Calculator',i+1,g.note)
+ panel.innerHTML='<label>Calculation<select>'+Object.keys(g.tools).map(t=>'<option>'+t+'</option>').join('')+'</select></label><div id="inputs" class="grid"></div><article><small>LIVE RESULT</small><output aria-live="polite"></output><code></code></article><button>Reset example</button>'
+ const select=$('select')
+ function draw(){
+ const title=select.value, t=g.tools[title]
+ $('#inputs').innerHTML=t.fields.map(([l,v])=>'<label>'+l+'<input autocomplete="off" inputmode="decimal" value="'+v+'"></label>').join('')
+ $('code').textContent=t.formula
+ async function update(){
+ let id=++sequence, out=$('output'), values=Array.from(panel.querySelectorAll('input'),e=>e.value.trim())
+ if(values.some(v=>!v))return out.textContent='Complete all fields'
+ try{
+ let res=await fetch('/compute',{method:'POST',body:JSON.stringify([name,title,values])})
+ let x=await res.json()
+ if(id===sequence)out.textContent=x.error||x.value+' '+t.unit
+ }catch{if(id===sequence)out.textContent='Restart the toolbox to reconnect.'}
+ }
+ $('#inputs').oninput=update
+ update()
+ }
+ select.onchange=draw
+ $('section button').onclick=draw
+ draw()
+ }
+})
+function library(b){
+ show(b,'Materials database',7,'Typical values near room temperature unless specified. References are suggested for verification. A dash means unavailable or inapplicable. Confirm grade, frequency, test conditions and service limits with the supplier before design use.')
+ panel.innerHTML='<label>Material and category<select></select></label><table></table>'
+ const s=$('select')
+ rows.slice(1).forEach(r=>s.add(new Option(r[0]+' / '+r[1])))
+ s.onchange=()=>{
+ const table=$('table')
+ table.replaceChildren()
+ rows[s.selectedIndex+1].forEach((value,i)=>{
+ if(i<2)return
+ const row=table.insertRow()
+ row.insertCell().textContent=rows[0][i]
+ row.insertCell().textContent=value
+ })
+ }
+ s.onchange()
+}
+$('nav button').click()
+</script></html>

@@ -1,0 +1,17 @@
+Category|Material|Resistivity (Ω·m)|Conductivity (S/m)|TCR (1/K)|Relative permittivity|Dielectric strength (kV/mm)|Relative permeability|Thermal conductivity (W/m·K)|Density (kg/m³)|Melting point (°C)|Service temperature (°C)|Typical applications|Reference
+Conductors|Copper|1.724e-8|5.80e7|0.00393|—|—|1|401|8960|1085|Insulation dependent|Windings, cables, busbars|IEC 60028 / CRC Handbook of Chemistry and Physics
+Conductors|Aluminium|2.82e-8|3.55e7|0.00403|—|—|1|237|2700|660|Grade dependent|Overhead lines, busbars|IEC 60121 / CRC Handbook
+Resistance alloys|Kanthal A-1|1.45e-6|6.90e5|Nonlinear|—|—|Temperature dependent|11|7100|1500|Up to 1400 in air|Furnace elements|Kanthal A-1 wire datasheet
+Resistance alloys|Nikrothal 80|1.09e-6|9.17e5|Nonlinear|—|—|1|15|8300|1400|Up to 1200 in air|Heating coils|Kanthal Nikrothal 80 wire datasheet
+Insulators|PTFE|>1e16|<1e-16|—|2.1|18|1|0.25|2160|327|−200 to 260|RF cables, high-temperature insulation|Chemours Teflon PTFE properties handbook
+Insulators|Alumina 99.5%|>1e12|<1e-12|—|9.8|8.7|1|30|3900|2050|Grade dependent|Power substrates, feedthroughs|CoorsTek AD-995 property data
+Semiconductors|Intrinsic silicon (300 K)|2300|4.35e-4|Nonlinear|11.7|30 breakdown|1|148|2329|1414|Device dependent|Diodes, integrated circuits|Ioffe NSM Archive – Si
+Semiconductors|Intrinsic germanium (300 K)|0.47|2.13|Nonlinear|16|10 breakdown|1|60|5323|938|Device dependent|Photodetectors, sensors|Ioffe NSM Archive – Ge
+Magnetic materials|MnZn ferrite N87|10|0.1|Nonlinear|—|—|2200 initial|—|4850|—|Curie >210, not a rating|Switching transformers|TDK SIFERRIT material N87
+Magnetic materials|Iron|9.71e-8|1.03e7|0.0065|—|—|Field dependent|80|7874|1538|Curie 770, not a rating|Electromagnets, pole pieces|CRC Handbook / Kittel, Introduction to Solid State Physics
+Contact materials|Silver|1.59e-8|6.29e7|0.0038|—|—|1|429|10490|962|Assembly dependent|Relay contacts|CRC Handbook of Chemistry and Physics
+Contact materials|Gold|2.44e-8|4.10e7|0.0034|—|—|1|318|19300|1064|Assembly dependent|Connector plating|CRC Handbook of Chemistry and Physics
+PCB materials|FR-4 370HR|—|—|—|4.04 at 1 GHz|—|1|0.4|—|Thermoset|Tg 180, not a rating|Multilayer boards|Isola 370HR laminate datasheet
+PCB materials|RO4350B|—|—|—|3.48 at 10 GHz|—|1|0.62|1860|Thermoset|Grade dependent|Microwave circuits|Rogers RO4000 series datasheet
+Soldering materials|SAC305|1.3e-7|7.69e6|—|—|—|1|58|7370|217–220|Joint dependent|Lead-free reflow|Indium Corporation SAC305 alloy data
+Soldering materials|Sn63Pb37|1.45e-7|6.90e6|—|—|—|1|50|8400|183|Joint dependent|Legacy repair, contains lead|ASM Handbook Vol. 6, solder alloys
